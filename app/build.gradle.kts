@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "com.neurokop.app"
-    compileSdk = 35
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.neurokop.app"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
     }
@@ -34,3 +34,4 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("org.osmdroid:osmdroid-android:6.1.18")
 }
+
