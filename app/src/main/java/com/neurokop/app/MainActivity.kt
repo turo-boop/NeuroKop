@@ -197,8 +197,8 @@ hintLabel.text = "Нажмите «Привязать по 2 точкам»"; ma
 } }
 private fun readTileBlob(db: SQLiteDatabase, x: Int, y: Int, z: Int): ByteArray? {
 try {
-db.rawQuery("SELECT image FROM tiles WHERE x=? AND y=? AND z=? LIMIT 1", arrayOf("$x", "(y", "\){17 - z}")).use { if (it.moveToFirst()) return it.getBlob(0) }
-db.rawQuery("SELECT image FROM tiles WHERE x=? AND y=? AND z=? LIMIT 1", arrayOf("$x", "(y", "\)z")).use { if (it.moveToFirst()) return it.getBlob(0) }
+db.rawQuery("SELECT image FROM tiles WHERE x=? AND y=? AND z=? LIMIT 1", arrayOf("$x", "(y", "){17 - z}")).use { if (it.moveToFirst()) return it.getBlob(0) }
+db.rawQuery("SELECT image FROM tiles WHERE x=? AND y=? AND z=? LIMIT 1", arrayOf("$x", "(y", ")z")).use { if (it.moveToFirst()) return it.getBlob(0) }
 } catch (_: Exception) {}
 try {
 val tmsY = (1 shl z) - 1 - y
