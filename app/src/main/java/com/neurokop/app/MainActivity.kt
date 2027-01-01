@@ -40,7 +40,7 @@ private var picBitmap: Bitmap? = null
 private var picBox: BoundingBox? = null
 private var picAngle = 0f
 private var pathLine: Polyline? = null
-private val pathPins = mutableListOf<Market>()
+private val pathPins = mutableListOf<Marker>()
 private val userDots = mutableListOf<GeoPoint>()
 private val findPins = mutableListOf<Marker>()
 private var drawMode = false
@@ -197,12 +197,12 @@ hintLabel.text = "Нажмите «Привязать по 2 точкам»"; ma
 } }
 private fun readTileBlob(db: SQLiteDatabase, x: Int, y: Int, z: Int): ByteArray? {
 try {
-db.rawQuery("SELECT image FROM tiles WHERE x=? AND y=? AND z=? LIMIT 1", arrayOf("$x", "\(y", "\){17 - z}")).use { if (it.moveToFirst()) return it.getBlob(0) }
-db.rawQuery("SELECT image FROM tiles WHERE x=? AND y=? AND z=? LIMIT 1", arrayOf("$x", "\(y", "\)z")).use { if (it.moveToFirst()) return it.getBlob(0) }
+db.rawQuery("SELECT image FROM tiles WHERE x=? AND y=? AND z=? LIMIT 1", arrayOf("$x", "(y", "\){17 - z}")).use { if (it.moveToFirst()) return it.getBlob(0) }
+db.rawQuery("SELECT image FROM tiles WHERE x=? AND y=? AND z=? LIMIT 1", arrayOf("$x", "(y", "\)z")).use { if (it.moveToFirst()) return it.getBlob(0) }
 } catch (_: Exception) {}
 try {
 val tmsY = (1 shl z) - 1 - y
-db.rawQuery("SELECT tile_data FROM tiles WHERE tile_column=? AND tile_row=? AND zoom_level=? LIMIT 1", arrayOf("$x", "\(tmsY", "\)z")).use { if (it.moveToFirst()) return it.getBlob(0) }
+db.rawQuery("SELECT tile_data FROM tiles WHERE tile_column=? AND tile_row=? AND zoom_level=? LIMIT 1", arrayOf("$x", "(tmsY", ")z")).use { if (it.moveToFirst()) return it.getBlob(0) }
 } catch (_: Exception) {}
 return null }
 private fun findDbCenter(db: SQLiteDatabase): Pair<GeoPoint, Double>? {
