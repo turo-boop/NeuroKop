@@ -208,10 +208,10 @@ return null }
 private fun findDbCenter(db: SQLiteDatabase): Pair<GeoPoint, Double>? {
 try {
 db.rawQuery("SELECT x, y, z FROM tiles LIMIT 1", null).use { if (it.moveToFirst()) { val z = if (it.getInt(2) < 9) 17 - it.getInt(2) else it.getInt(2); return tileToGeo(it.getInt(0), it.getInt(1), z) to z.toDouble().coerceIn(11.0, 16.0) } }
-} catch (: Exception) {}
+} catch (_: Exception) {}
 try {
 db.rawQuery("SELECT tile_column, tile_row, zoom_level FROM tiles LIMIT 1", null).use { if (it.moveToFirst()) { val z = it.getInt(2); return tileToGeo(it.getInt(0), (1 shl z) - 1 - it.getInt(1), z) to z.toDouble().coerceIn(11.0, 16.0) } }
-} catch (: Exception) {}
+} catch (_: Exception) {}
 return null }
 private fun tileToGeo(x: Int, y: Int, z: Int): GeoPoint { val n = 2.0.pow(z); return GeoPoint(Math.toDegrees(atan(sinh(PI * (1 - 2 * y / n)))), x / n * 360.0 - 180.0) }
 private fun setLayerAlpha(a: Float) {
